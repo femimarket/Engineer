@@ -210,8 +210,6 @@ final class ImageService: @unchecked Sendable {
         let characterData = try! Data(contentsOf: ProjectService.getUrl(for: characterFilename))
         let targetData = try! Data(contentsOf: ProjectService.getUrl(for: targetFilename))
         let result = await Api.flux2KleinI2I(
-            user: user,
-            password: password,
             image: characterData,
             image2: targetData,
             prompt: prompt
@@ -229,8 +227,6 @@ final class ImageService: @unchecked Sendable {
             Idea: \(userIdea)
             """
         let messages = await Api.qwen3_6_35b_a3b(
-            user: user,
-            password: password,
             messages: [(role: .user, content: synthesizerRequest)]
         )
         if let last = messages.last(where: { $0.role == .assistant })?.content,
@@ -248,8 +244,6 @@ final class ImageService: @unchecked Sendable {
     ) async -> (data: Data, serverFilename: String) {
         let editData = try! Data(contentsOf: ProjectService.getUrl(for: editFilename))
         let result = await Api.flux2DevI2I(
-            user: user,
-            password: password,
             image: editData,
             prompt: prompt
         )
@@ -260,8 +254,6 @@ final class ImageService: @unchecked Sendable {
     /// prompt.
     func generate(prompt: String) async -> (Data, String) {
         let result = await Api.flux2Pro(
-            user: user,
-            password: password,
             prompt: prompt
         )
         return (result, "\(UUID().uuidString).png")

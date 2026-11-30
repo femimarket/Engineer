@@ -913,8 +913,6 @@ final class ImageService: @unchecked Sendable {
             Idea: \(userIdea)
             """
         let messages = await Api.qwen3_6_35b_a3b(
-            user: user,
-            password: password,
             messages: [(role: .user, content: synthesizerRequest)]
         )
         if let last = messages.last(where: { $0.role == .assistant })?.content,
@@ -930,8 +928,6 @@ final class ImageService: @unchecked Sendable {
         log("[slot \(slot)] GEN", "Api.flux2Pro prompt.len=\(prompt.count)")
         let id = UUID()
         let data = await Api.flux2Pro(
-            user: user,
-            password: password,
             prompt: prompt
         )
         log("[slot \(slot)] GEN OK", "bytes=\(data.count)")
